@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071321">
+<title>Football Master 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header class="topbar"><div class="brand">⚽ <b>FOOTBALL MASTER</b><span> 3D</span></div><div class="wallet">⭐ <b id="coins">2500</b></div></header>
+
+<section id="mainMenu" class="screen">
+  <div class="cover">
+    <div class="cover-copy"><small>النسخة الاحترافية · موسم 2026</small><h1>FOOTBALL<br><em>MASTER 3D</em></h1><p>اصنع فريق الأحلام، نافس على البطولات، واصنع تاريخك.</p>
+    <button class="gold big" id="quickStart">▶ ابدأ مسيرتك</button></div>
+    <div class="cover-ball">⚽</div>
+  </div>
+  <div class="menu-grid">
+    <button class="menu-tile" data-page="career"><span>🏆</span><b>المسيرة المهنية</b><small>الدوري والمواسم</small></button>
+    <button class="menu-tile" data-page="clubs"><span>👕</span><b>الأندية والتشكيلات</b><small>اختر ناديك وخطتك</small></button>
+    <button class="menu-tile" data-page="transfers"><span>🔁</span><b>سوق الانتقالات</b><small>شراء وبيع اللاعبين</small></button>
+    <button class="menu-tile" data-page="tournaments"><span>🌍</span><b>البطولات</b><small>أبطال أوروبا وكأس العالم</small></button>
+    <button class="menu-tile" data-page="settings"><span>⚙️</span><b>الإعدادات</b><small>الصوت والتحكم</small></button>
+  </div>
+  <div class="home-bottom"><span>نسخة تجريبية قابلة للتطوير</span><span>اللعب الفردي · دون حساب</span></div>
+</section>
+
+<section id="careerPage" class="screen hidden">
+ <div class="page-head"><button class="back">← الرئيسية</button><div><small>طريق المجد</small><h2>المسيرة المهنية</h2></div></div>
+ <div class="hero-strip"><div><small>النادي الحالي</small><h2 id="careerClub">اختر ناديك</h2><p id="careerSummary">ابدأ باختيار نادٍ لتكوين مسيرتك.</p></div><div class="big-crest" id="careerCrest">⚽</div></div>
+ <div class="stats-grid"><div><small>النقاط</small><b id="points">0</b></div><div><small>الموسم</small><b id="season">2026</b></div><div><small>الجولة</small><b id="round">1 / 6</b></div></div>
+ <div class="panel"><div class="row-head"><h3>مبارياتك القادمة</h3><button class="text-btn" data-page="clubs">تغيير النادي</button></div><div id="fixtures"></div><button class="gold full" id="careerPlay">العب المباراة التالية</button></div>
+</section>
+
+<section id="clubsPage" class="screen hidden">
+ <div class="page-head"><button class="back">← الرئيسية</button><div><small>اختر هويتك</small><h2>الأندية والتشكيلات</h2></div></div>
+ <div id="clubGrid" class="club-grid"></div>
+ <div class="panel"><div class="row-head"><h3>التشكيلة الأساسية</h3><span id="formationLabel" class="tag">4-3-3</span></div><div id="roster"></div><div class="formation-row"><label for="formation">الخطة التكتيكية</label><select id="formation"><option>4-3-3</option><option>4-4-2</option><option>4-2-3-1</option><option>3-5-2</option></select></div></div>
+</section>
+
+<section id="transfersPage" class="screen hidden">
+ <div class="page-head"><button class="back">← الرئيسية</button><div><small>ابنِ فريق الأحلام</small><h2>سوق الانتقالات</h2></div></div>
+ <div class="market-banner"><b>سوق الانتقالات مفتوح</b><small>اختر لاعباً واضغط تعاقد. الأسعار بعملات اللعبة.</small></div>
+ <div class="filter-row"><input id="searchPlayer" placeholder="ابحث عن لاعب أو مركز..."><select id="positionFilter"><option value="all">كل المراكز</option><option>هجوم</option><option>وسط</option><option>دفاع</option><option>حارس</option></select></div>
+ <div id="marketList" class="market-list"></div>
+ <div class="panel"><div class="row-head"><h3>لاعبوك المتعاقد معهم</h3><span id="squadCount" class="tag">0 لاعب</span></div><div id="ownedList"></div></div>
+</section>
+
+<section id="tournamentsPage" class="screen hidden">
+ <div class="page-head"><button class="back">← الرئيسية</button><div><small>المجد العالمي</small><h2>البطولات</h2></div></div>
+ <div class="tournament-card ucl"><div class="cup">🏆</div><div><small>بطولة الأندية</small><h2>دوري أبطال أوروبا</h2><p>مرحلة مجموعات ثم أدوار إقصائية.</p><button class="gold" data-tournament="ucl">دخول البطولة</button></div></div>
+ <div class="tournament-card world"><div class="cup">🌍</div><div><small>بطولة المنتخبات</small><h2>كأس العالم</h2><p>مثّل منتخبك ونافس على الكأس.</p><button class="gold" data-tournament="world">دخول البطولة</button></div></div>
+ <div class="panel"><h3 id="tournamentTitle">اختر بطولة للبدء</h3><p id="tournamentInfo" class="muted">ستظهر هنا تفاصيل نظام البطولة وجدول المباريات.</p><button id="tournamentPlay" class="gold full" disabled>العب المباراة</button></div>
+</section>
+
+<section id="settingsPage" class="screen hidden">
+ <div class="page-head"><button class="back">← الرئيسية</button><div><small>تخصيص التجربة</small><h2>الإعدادات</h2></div></div>
+ <div class="panel setting"><div><b>التعليق الصوتي العربي</b><small>قراءة أحداث المباراة بصوت عربي من أصوات جهازك.</small></div><label class="toggle"><input id="voiceToggle" type="checkbox" checked><span></span></label></div>
+ <div class="panel setting"><div><b>صوت الجمهور والمؤثرات</b><small>تنبيهات صوتية بسيطة أثناء اللعب.</small></div><label class="toggle"><input id="fxToggle" type="checkbox" checked><span></span></label></div>
+ <div class="panel"><h3>حول اللعبة</h3><p class="muted">هذه لعبة تجريبية مستقلة. الأسماء والفرق للاستخدام داخل نموذج اللعب، ولا توجد صلة رسمية بأندية أو اتحادات كرة القدم.</p><button id="resetSave" class="danger">إعادة ضبط بيانات اللعبة</button></div>
+</section>
+
+<section id="gamePage" class="screen hidden">
+ <div class="matchbar"><div><b id="homeName">HOME</b><small>فريقك</small></div><div class="score"><span id="hs">0</span> : <span id="as">0</span><small id="timer">00:00</small></div><div><b id="awayName">AWAY</b><small>الخصم</small></div></div>
+ <div id="viewport"><div id="loading">تحميل الملعب ثلاثي الأبعاد...</div></div>
+ <div class="commentary"><b>🎙️ المعلّق</b><span id="commentText">مرحباً بكم في المباراة!</span><button id="repeatComment" title="إعادة التعليق">🔊</button></div>
+ <div class="controls"><div class="pad"><button data-key="up" class="up">▲</button><button data-key="left" class="left">◀</button><button data-key="down" class="down">▼</button><button data-key="right" class="right">▶</button></div><div class="actions"><button id="switch">تبديل</button><button id="pass">تمرير</button><button id="shoot">تسديد</button></div></div>
+ <div class="game-foot"><button id="pause">إيقاف مؤقت Ⅱ</button><button id="leaveMatch">إنهاء المباراة</button></div>
+</section>
+
+<div id="result" class="modal hidden"><div class="modal-box"><div class="cup">🏆</div><small>صافرة النهاية</small><h2 id="resultHeading">انتهت المباراة</h2><div id="resultScore" class="result-score">0 : 0</div><p id="resultText"></p><button id="resultContinue" class="gold full">متابعة</button></div></div>
+<div id="toast"></div>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>
